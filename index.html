@@ -127,7 +127,9 @@ main{padding-bottom:92px}
 <div class="pacerow"><strong>Marathon pace</strong><span>4:37/km</span></div>
 <div class="pacerow"><strong>Threshold</strong><span>Initially 4:25–4:35/km</span></div>
 <div class="pacerow"><strong>10 km effort</strong><span>About 4:05–4:15/km</span></div>
-<p class="small">Use effort, conditions and recovery to guide your pace. These are starting ranges, not compulsory targets.</p>
+<div class="pacerow"><strong>Current 5K pace</strong><span>About 4:15–4:20/km</span></div>
+<div class="pacerow"><strong>Short speed reps</strong><span>About 3:50–4:10/km, relaxed and controlled</span></div>
+<p class="small">Thursday speed sessions replace aerobic runs rather than add mileage. Include at least 2–3 km easy warm-up and cool-down within the stated total. Fill any remaining distance with easy running only if fresh; shorten or skip reps if Tuesday leaves residual fatigue. Longer intervals stay controlled; later marathon-pace Thursdays take priority. Use effort, conditions and recovery to guide your pace. These are starting ranges, not compulsory targets.</p>
 </section>
 
 <section id="plan"></section>
@@ -181,20 +183,20 @@ const weeks = [
 "Rest or 6 km recovery.",
 "22–24 km easy long run."
 ]],
-["30 Nov–6 Dec","~90 km","Threshold endurance",[
+["30 Nov–6 Dec","~75–85 km (race adjustment)","5K race week · Battersea",[
 "10 km easy + Strength A.",
-"16 km total with 4 × 2 km threshold; 2 min jog recovery.",
+"12–14 km total with 3 × 2 km controlled sub-threshold; 2 min jog recovery.",
 "12 km easy.",
-"16 km comfortable aerobic.",
-"8 km recovery + Strength B.",
-"6 km recovery.",
-"24–26 km easy long run."
+"8–10 km total with 4 × 400 m at current 5K pace (4:15–4:20/km); 90–120 sec easy jog. Relaxed pre-race sharpening.",
+"6–8 km recovery, optional light mobility; avoid heavy strength.",
+"Battersea Park 5K race; 3 km easy warm-up, relaxed strides and 2–3 km cool-down.",
+"18–22 km easy long run only if recovered; shorten or rest if legs are tired."
 ]],
 ["7–13 Dec","~95 km","Long-run progression",[
 "10 km easy + Strength A.",
 "16–18 km total with 3 × 3 km threshold; 3 min jog recovery.",
 "12 km easy.",
-"16 km aerobic.",
+"14–16 km total with 8 × 400 m at 4:05–4:10/km; 75–90 sec easy jog. Controlled, not all-out.",
 "8 km recovery + Strength B.",
 "6 km recovery.",
 "26–28 km easy; practise fuelling."
@@ -203,7 +205,7 @@ const weeks = [
 "8 km easy + light Strength A.",
 "13–14 km total with 3 × 8 min threshold.",
 "10 km easy.",
-"14 km comfortable aerobic.",
+"12–14 km total with 8 × 200 m at 3:55–4:00/km; 200 m easy jog. Relaxed fast running.",
 "8 km recovery + light Strength B.",
 "Rest or 5 km easy.",
 "22–24 km easy long run."
@@ -212,7 +214,7 @@ const weeks = [
 "10 km easy + Strength A.",
 "16–18 km total with 5 × 2 km threshold; 2 min jog recovery.",
 "12 km easy.",
-"16 km aerobic.",
+"14–16 km total with 6 × 800 m at 4:10–4:15/km; 90 sec easy jog.",
 "8 km recovery + Strength B.",
 "6 km recovery.",
 "26–28 km easy long run."
@@ -221,7 +223,7 @@ const weeks = [
 "10 km easy + Strength A.",
 "17–18 km total with 4 × 2.5 km threshold; 2–3 min jog recovery.",
 "13 km easy.",
-"17 km aerobic.",
+"15–17 km total with 5 × 1 km at 4:12–4:18/km; 2 min easy jog.",
 "8 km recovery + Strength B.",
 "6 km recovery.",
 "28 km easy; practise fuelling."
@@ -230,7 +232,7 @@ const weeks = [
 "8 km easy + light Strength A.",
 "14–15 km total with 4 × 8 min threshold.",
 "11 km easy.",
-"14 km aerobic.",
+"12–14 km total with 8 × 200 m at 3:55–4:00/km; 200 m easy jog.",
 "8 km recovery + light Strength B.",
 "Rest or 5 km easy.",
 "23–25 km easy long run."
@@ -239,7 +241,7 @@ const weeks = [
 "10 km easy + Strength A.",
 "17–18 km total with 3 × 3 km threshold; controlled.",
 "13 km easy.",
-"17 km aerobic.",
+"15–17 km total with 10 × 400 m at 4:00–4:08/km; 75–90 sec easy jog.",
 "8 km recovery + Strength B.",
 "6 km recovery.",
 "28–30 km easy long run."
@@ -248,7 +250,7 @@ const weeks = [
 "10 km easy + Strength A.",
 "18 km total with 6 × 2 km threshold; jog recoveries.",
 "14 km easy.",
-"17 km aerobic; last 5 km steady only if fresh.",
+"15–17 km total with 6 × 800 m at 4:05–4:12/km; 2 min easy jog. Only progress if recovered.",
 "8 km recovery + Strength B.",
 "6 km recovery.",
 "28 km easy long run."
@@ -257,7 +259,7 @@ const weeks = [
 "8 km easy + light Strength A.",
 "14 km total with 3 × 2 km threshold.",
 "12 km easy.",
-"15 km aerobic.",
+"13–15 km total with 6 × 200 m relaxed fast at 3:50–4:00/km; 200 m easy jog.",
 "8 km recovery + light Strength B.",
 "Rest or 5 km easy.",
 "24–26 km easy long run."
@@ -275,7 +277,7 @@ const weeks = [
 "10 km easy + Strength A.",
 "18 km total with 3 × 3 km threshold.",
 "14 km easy.",
-"18 km comfortable aerobic.",
+"16–18 km total with 5 × 1 km at controlled 5K–10K effort (4:10–4:20/km); 2 min easy jog.",
 "8 km recovery + Strength B.",
 "6 km recovery.",
 "30–32 km easy; practise race fuelling."
@@ -284,7 +286,7 @@ const weeks = [
 "8 km easy + light Strength A.",
 "14 km total with 3 × 8 min threshold.",
 "12 km easy.",
-"15 km aerobic.",
+"13–15 km total with 6 × 400 m at 4:05–4:15/km; 90 sec easy jog.",
 "8 km recovery + light Strength B.",
 "Rest or 5 km easy.",
 "24–26 km easy long run."
@@ -302,7 +304,7 @@ const weeks = [
 "10 km easy + Strength A; avoid soreness.",
 "16–18 km total with 4 × 2 km threshold, controlled.",
 "14 km easy.",
-"16 km aerobic, or 2 × 4 km at MP if fresh.",
+"14–16 km aerobic with 6 × 20 sec relaxed fast strides; full easy recovery. Prioritise Sunday's marathon-specific work.",
 "8 km recovery + light Strength B.",
 "6 km recovery.",
 "30–32 km easy; optional 10–12 km MP finish only if robust and recovered."
@@ -311,7 +313,7 @@ const weeks = [
 "8–10 km easy + light Strength A.",
 "14–16 km total with 3 × 2 km threshold.",
 "12 km easy.",
-"14–16 km aerobic.",
+"14–16 km aerobic with 6 × 200 m relaxed fast at 3:55–4:05/km; 200 m easy jog. Skip reps if Sunday includes MP and fatigue is present.",
 "8 km recovery + light Strength B.",
 "Rest or 5 km easy.",
 "26–28 km; optional 6–8 km MP only if fresh."
