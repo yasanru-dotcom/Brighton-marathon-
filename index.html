@@ -434,6 +434,7 @@ document.getElementById("file").addEventListener("change",async e=>{
  }catch(err){alert("Invalid backup file. Choose a JSON backup from this app.");}
  e.target.value="";
 });
+select.value=String(currentWeekIndex());
 render();updateProgress();
 if(!window.matchMedia("(display-mode: standalone)").matches&&!navigator.standalone)document.getElementById("installBanner").style.display="block";
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
