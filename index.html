@@ -37,6 +37,7 @@ button.secondary{background:#edf4f6;color:var(--navy);border:1px solid var(--lin
 .day.done .detail{text-decoration:line-through;color:#77858b}
 .detail{margin-top:3px}
 .tag{font-size:12px;color:#64747b;margin-top:2px}
+.daypace{margin-top:5px;font-weight:600}
 .pacerow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
 .pacerow:last-child{border:0}
 .pacerow span:last-child{text-align:right}
@@ -127,7 +128,7 @@ main{padding-bottom:92px}
 <div class="pacerow"><strong>Marathon pace</strong><span>4:37/km</span></div>
 <div class="pacerow"><strong>Threshold</strong><span>Sub-threshold: initially 4:25–4:35/km, controlled by effort</span></div>
 <div class="pacerow"><strong>10 km effort</strong><span>About 4:05–4:15/km</span></div>
-<div class="pacerow"><strong>Current 5K pace</strong><span>Recent PB ~4:16/km; sub-20 target 4:00/km</span></div>
+<div class="pacerow"><strong>Current 5K pace</strong><span>Recent PB ~4:07/km (20:34); sub-20 target 4:00/km</span></div>
 <div class="pacerow"><strong>Short speed reps</strong><span>About 3:50–4:10/km, relaxed and controlled</span></div>
 <p class="small">From 7 December, Tuesday is the speed day and Thursday is the controlled sub-threshold day, except on marathon-specific weeks and during the taper. Speed work replaces aerobic mileage rather than adding mileage. Include 2–3 km easy warm-up and cool-down within the stated total. Fill remaining distance with easy running only if fresh. Shorten or skip Tuesday reps if Sunday or Monday leaves residual fatigue; keep Thursday threshold work controlled. Later marathon-pace sessions take priority. Your established aerobic base supports progression, but recent training volume is the starting point. Aim for 90–100 km consistently before approaching 105–110 km; peak mileage is a ceiling, not a requirement. Avoid adding cycling on top of demanding workouts unless it is genuinely easy. Reassess speed targets after Battersea rather than assuming goal 5K pace is your threshold. Use effort, conditions and recovery to guide your pace. These are starting ranges, not compulsory targets.</p>
 </section>
@@ -500,6 +501,206 @@ function updateProgress(){
  `${count} of ${total} daily entries completed (${Math.round(100*count/total)}%)`;
  updateDashboard();
 }
+const dailyPaces = [
+  [
+    "Rest day",
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km",
+    "Rest day",
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km · Strides ~3:50–4:10/km by feel, with full easy recovery",
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km",
+    "Recovery 5:45–6:20/km or slower",
+    "If running, recovery 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Reps 4:25–4:35/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km",
+    "Recovery 5:45–6:20/km or slower",
+    "If running, easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Reps 4:25–4:35/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km",
+    "Recovery 5:45–6:20/km or slower",
+    "Warm-up and cool-down 5:25–6:10/km · Parkrun ~5:00/km by effort",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Reps 4:25–4:35/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km",
+    "Reps 4:00–4:10/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "If running, recovery 5:45–6:20/km or slower",
+    "5K goal 4:00/km · Warm-up and cool-down 5:25–6:10/km · Strides ~3:50–4:10/km by feel, with full easy recovery",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km · Very easy double 5:45–6:20/km or slower",
+    "Reps 4:00–4:10/km (96–100 sec per 400 m) · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km · Very easy double 5:45–6:20/km or slower",
+    "Reps 4:25–4:35/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Recovery 5:45–6:20/km or slower",
+    "To and from parkrun 5:25–6:10/km · Steady 5K 5:00–5:25/km",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Reps 3:55–4:00/km (47–48 sec per 200 m) · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km · Very easy double 5:45–6:20/km or slower",
+    "Reps 4:25–4:35/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Recovery 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Reps 4:10–4:15/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km · Very easy double 5:45–6:20/km or slower",
+    "Reps 4:25–4:35/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Recovery 5:45–6:20/km or slower",
+    "To and from parkrun 5:25–6:10/km · Steady 5K 5:00–5:25/km",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Reps 4:12–4:18/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km",
+    "Reps 4:25–4:35/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Recovery 5:45–6:20/km or slower",
+    "To and from parkrun 5:25–6:10/km · Steady 5K 5:00–5:25/km",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Reps 3:55–4:00/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km",
+    "Reps 4:25–4:35/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Recovery 5:45–6:20/km or slower",
+    "If running, easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Reps 4:00–4:08/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km",
+    "Reps 4:25–4:35/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Recovery 5:45–6:20/km or slower",
+    "To and from parkrun 5:25–6:10/km · Steady 5K 5:00–5:25/km",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km · Strides ~3:50–4:10/km by feel, with full easy recovery",
+    "Easy 5:25–6:10/km",
+    "Reps 4:25–4:35/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Recovery 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km",
+    "Marathon segments 4:37/km on flat ground · Easy sections 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Reps 3:50–4:00/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km",
+    "Reps 4:25–4:35/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Recovery 5:45–6:20/km or slower",
+    "If running, easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km · Relaxed 200s ~3:55–4:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km",
+    "Marathon segments 4:37/km on flat ground · Easy sections 5:25–6:10/km",
+    "Recovery 5:45–6:20/km or slower",
+    "To and from parkrun 5:25–6:10/km · Steady 5K 5:00–5:25/km",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km · Strides ~3:50–4:10/km by feel, with full easy recovery",
+    "Easy 5:25–6:10/km",
+    "Reps 4:25–4:35/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Recovery 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km",
+    "Marathon segments 4:37/km on flat ground · Easy sections 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Reps 4:05–4:15/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km",
+    "Reps 4:25–4:35/km · Warm-up and cool-down 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Recovery 5:45–6:20/km or slower",
+    "If running, easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km · Relaxed 200s ~3:55–4:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km",
+    "Marathon segments 4:37/km on flat ground · Easy sections 5:25–6:10/km",
+    "Recovery 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km · Strides ~3:50–4:10/km by feel, with full easy recovery",
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km · Reps 4:25–4:35/km, using the slower end ahead of Sunday · Jog recoveries 5:45–6:20/km or slower",
+    "Recovery 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km",
+    "Marathon segments 4:37/km on flat ground · Easy sections 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km · 200s 3:55–4:05/km · Jog recoveries 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km · Optional reps 4:25–4:35/km",
+    "Recovery 5:45–6:20/km or slower",
+    "If running, easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km · Strides ~3:50–4:10/km by feel, with full easy recovery",
+    "Easy 5:25–6:10/km",
+    "Marathon segments 4:37/km on flat ground · Easy sections 5:25–6:10/km",
+    "Recovery 5:45–6:20/km or slower",
+    "If running, recovery 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Marathon segments 4:37/km on flat ground · Easy sections 5:25–6:10/km",
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km · Strides ~3:50–4:10/km by feel, with full easy recovery",
+    "Easy 5:25–6:10/km",
+    "Rest day",
+    "Easy 5:25–6:10/km"
+  ],
+  [
+    "Easy 5:25–6:10/km",
+    "Marathon segments 4:37/km on flat ground · Easy sections 5:25–6:10/km · Jog recoveries 5:45–6:20/km or slower",
+    "Easy 5:25–6:10/km",
+    "Easy 5:25–6:10/km · Strides ~3:50–4:10/km by feel, with full easy recovery",
+    "Rest day",
+    "If running, recovery 5:45–6:20/km or slower",
+    "Race target 4:37/km average"
+  ]
+];
 function render(){
  const i=Number(select.value),w=weeks[i];
  const plan=document.getElementById("plan");
@@ -508,7 +709,8 @@ function render(){
   return `<div class="day ${checked?"done":""}">
   <input type="checkbox" data-key="${key}" ${checked?"checked":""} aria-label="Complete ${days[j]}">
   <div><div class="dayname">${days[j]}${i===21&&j===6?" · RACE DAY":""}</div>
-  <div class="detail">${text}</div></div></div>`;
+  <div class="detail">${text}</div>
+  <div class="small daypace">${dailyPaces[i][j]}</div></div></div>`;
  }).join("");
  plan.innerHTML=`<section class="card">
  <div class="weekhead"><div><h2>Week ${i+1} · ${w[0]}</h2><div class="small">${w[2]}</div></div>
