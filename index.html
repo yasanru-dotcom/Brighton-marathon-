@@ -107,7 +107,7 @@ main{padding-bottom:92px}
 <p id="progressText" class="small">0 sessions completed</p>
 <div class="controls">
 <label><span class="small">Select week</span><select id="week"></select></label>
-<label><span class="small">Quick navigation</span><button class="secondary" id="current">Current week</button></label>
+<label><span class="small">Quick navigation</span><button class="secondary" id="nextWeek">Next week</button></label>
 </div>
 <div class="actions">
 <button id="export">Export progress</button>
@@ -709,7 +709,7 @@ function render(){
  });
 }
 select.addEventListener("change",render);
-document.getElementById("current").addEventListener("click",()=>{select.value=currentWeekIndex();render();document.getElementById("plan").scrollIntoView({behavior:"smooth"});});
+document.getElementById("nextWeek").addEventListener("click",()=>{select.value=String(Math.min(weeks.length-1,currentWeekIndex()+1));render();document.getElementById("plan").scrollIntoView({behavior:"smooth"});});
 document.getElementById("goToday").addEventListener("click",()=>{select.value=currentWeekIndex();render();document.getElementById("plan").scrollIntoView({behavior:"smooth"});});
 document.getElementById("goPlan").addEventListener("click",()=>document.getElementById("plan").scrollIntoView({behavior:"smooth"}));
 document.getElementById("corosDocs").addEventListener("click",()=>window.open("https://support.coros.com/hc/en-us/articles/53181619102996-Build-on-COROS-MCP","_blank","noopener"));
